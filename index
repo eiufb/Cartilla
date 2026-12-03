@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartilla Mediador Hospitalario | Asociación Impacto Integral</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    :root {
+      --primary: #0f3d5e;       /* Azul institucional profundo */
+      --primary-light: #1c5d8b;
+      --accent: #0d9488;        /* Verde serenidad / prevención */
+      --accent-bg: #ccfbf1;
+      --danger: #dc2626;        /* Alerta / Prohibido */
+      --danger-bg: #fee2e2;
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      padding-bottom: 85px;
+      line-height: 1.5;
+    }
+
+    /* HEADER */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 4px 12px rgba(15, 61, 94, 0.15);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .app-header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .app-header .subtitle {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .app-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TARJETAS */
+    .hero-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      border-left: 5px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .hero-card .tag {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .hero-card h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+
+    .lema-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.9rem;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .mision-banner {
+      background: var(--accent-bg);
+      color: #0f766e;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .alert-info {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-top: 10px;
+    }
+
+    /* ACORDEÓN PERFIL */
+    .accordion-list details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .accordion-list summary {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .accordion-list details p {
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-size: 0.86rem;
+    }
+
+    /* LISTAS */
+    .pill-list, .check-bullets {
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .pill-list li, .check-bullets li {
+      margin-bottom: 8px;
+    }
+
+    /* CARRUSEL 6 PASOS */
+    .section-header {
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .section-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .step-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      min-height: 360px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-top: 5px solid var(--primary);
+    }
+
+    .step-number {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .step-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .step-card ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .step-card li {
+      margin-bottom: 6px;
+    }
+
+    .script-box {
+      background: #f0fdf4;
+      border-left: 4px solid var(--accent);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .script-box span {
+      font-weight: 700;
+      color: #0f766e;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .compare-questions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .q-bad {
+      background: var(--danger-bg);
+      color: #991b1b;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .q-good {
+      background: var(--accent-bg);
+      color: #0f766e;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .network-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .net-item {
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .timeline-badges {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .timeline-badges span {
+      background: var(--primary);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .swiper-pagination {
+      position: relative;
+      margin-top: 12px;
+    }
+
+    .swiper-nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .btn-nav {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* FRASES RÁPIDAS */
+    .phrases-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .phrase-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .phrase-btn:active {
+      background: var(--accent-bg);
+    }
+
+    /* REGLAS SÍ / NO */
+    .rules-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .rule-tab {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #e2e8f0;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .rule-tab.active-do {
+      background: var(--accent);
+      color: white;
+    }
+
+    .rule-tab.active-dont {
+      background: var(--danger);
+      color: white;
+    }
+
+    .rules-panel {
+      display: none;
+    }
+
+    .rules-panel.active {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rule-card {
+      background: white;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .do-item i {
+      color: var(--accent);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .dont-item i {
+      color: var(--danger);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    /* FORMULARIO CHECKLIST */
+    .checklist-form h4 {
+      color: var(--primary);
+      margin: 16px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .checklist-form h4:first-child {
+      margin-top: 0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #f8fafc;
+    }
+
+    .toggle-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.86rem;
+    }
+
+    .toggle-group select {
+      width: 110px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .form-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* NAVEGACIÓN INFERIOR */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item i {
+      font-size: 1.4rem;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .mt-10 { margin-top: 10px; }
+    .mt-20 { margin-top: 20px; }
+    .small-text { font-size: 0.82rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO INSTITUCIONAL -->
+  <header class="app-header">
+    <div class="header-badge">Convenio No. 4161.010.26.1.2323.2026</div>
+    <h1>Asociación Impacto Integral</h1>
+    <p class="subtitle">NIT: 900910577-7 • Ruta Territorial de Interrupción de Violencias</p>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="app-container">
+
+    <!-- SECCIÓN 1: INICIO, PERFIL Y PRINCIPIOS -->
+    <section id="sec-inicio" class="tab-content active">
+      <div class="hero-card">
+        <span class="tag">Guía de Orientación en Campo</span>
+        <h2>Cartilla del Mediador Hospitalario</h2>
+        <p>Perfil: Líder Social para Jóvenes en Situación de Violencia o Riesgo.</p>
+        <blockquote class="lema-box">
+          «El médico cura la herida del cuerpo. El mediador ayuda a cuidar la vida».
+        </blockquote>
+      </div>
+
+      <div class="card">
+        <h3><i class="ph-fill ph-info"></i> Introducción y Propósito</h3>
+        <p>La violencia que afecta a los jóvenes no termina cuando reciben atención médica. Permanecen el miedo, la rabia, las amenazas y el riesgo de retaliaciones. El mediador interviene oportunamente para evitar que la violencia se reproduzca.</p>
+        <div class="mision-banner">
+          <strong>Misión Principal:</strong> Salvar vidas, evitar venganzas y abrir nuevas oportunidades para los jóvenes.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><i class="ph-fill ph-bridge"></i> ¿Quién es el Mediador?</h3>
+        <p>Es un líder social que actúa como <strong>puente</strong> entre el joven, su familia, el hospital, las instituciones de apoyo y la comunidad.</p>
+        <div class="alert-info">
+          <strong>Claridad de rol:</strong> No es médico, policía ni juez. No atiende lesiones físicas, no investiga delitos ni impone sanciones.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><i class="ph-fill ph-user-focus"></i> Perfil y Cualidades Clave</h3>
+        <div class="accordion-list">
+          <details open>
+            <summary>Escuchar sin juzgar</summary>
+            <p>Permitir que el joven exprese lo que siente y necesita, sin emitir señalamientos.</p>
+          </details>
+          <details>
+            <summary>Hablar con calma y respeto</summary>
+            <p>Utilizar un lenguaje sencillo, cercano y adecuado a cada situación.</p>
+          </details>
+          <details>
+            <summary>No tomar partido</summary>
+            <p>Mantener una posición imparcial y evitar involucrarse en disputas entre personas o familias.</p>
+          </details>
+          <details>
+            <summary>Guardar confidencialidad</summary>
+            <p>Proteger la información compartida, excepto cuando exista riesgo para su vida, integridad o la de terceros (reportar por canales correspondientes).</p>
+          </details>
+          <details>
+            <summary>Tener paciencia y sensibilidad</summary>
+            <p>Comprender los tiempos de cada joven y reconocer su dignidad y posibilidades de transformación.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><i class="ph-fill ph-compass"></i> 7 Principios Orientadores</h3>
+        <ul class="pill-list">
+          <li><strong>Dignidad humana:</strong> Respeto total sin importar las circunstancias del hecho.</li>
+          <li><strong>No estigmatización:</strong> Cero etiquetas o juicios que profundicen la exclusión.</li>
+          <li><strong>Confidencialidad:</strong> Protección estricta de la intimidad del joven y su familia.</li>
+          <li><strong>Prevención de violencias:</strong> Priorizar acciones que frenen nuevas agresiones.</li>
+          <li><strong>Respeto por la autonomía:</strong> Participación voluntaria del joven.</li>
+          <li><strong>Articulación institucional:</strong> Trabajo coordinado con hospital y entidades.</li>
+          <li><strong>Compromiso con la vida:</strong> Cada intervención protege una vida.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><i class="ph-fill ph-briefcase"></i> Funciones y Reporte (Convenio)</h3>
+        <p class="small-text">En articulación con la <strong>Secretaría de Seguridad y Justicia</strong>, el mediador debe ejecutar y registrar:</p>
+        <ul class="check-bullets">
+          <li>Identificar y acercarse a jóvenes víctimas respetando protocolos hospitalarios.</li>
+          <li>Brindar acompañamiento humano sin reemplazar atención médica o psicológica.</li>
+          <li>Prevenir retaliaciones y alertar riesgos oportunamente.</li>
+          <li>Facilitar contacto con familias y redes de apoyo autorizadas.</li>
+          <li>Promover desescalada de conflictos cuando existan condiciones seguras.</li>
+          <li>Articular con rutas institucionales y acompañar <em>«Transformando el Círculo de la Violencia»</em>.</li>
+          <li>Reportar: jóvenes contactados/acompañados, casos, alertas, remisiones y seguimientos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: RUTA DE INTERVENCIÓN (6 PASOS INTERACTIVOS) -->
+    <section id="sec-ruta" class="tab-content">
+      <div class="section-header">
+        <h2>Ruta de Atención en 6 Pasos</h2>
+        <p>Desliza las tarjetas para seguir el protocolo cuando llega un joven.</p>
+      </div>
+
+      <!-- Carrusel Swiper -->
+      <div class="swiper pasosSwiper">
+        <div class="swiper-wrapper">
+
+          <!-- PASO 1 -->
+          <div class="swiper-slide step-card">
+            <div class="step-number">PASO 1 DE 6</div>
+            <h3>Acercarse y Generar Confianza</h3>
+            <p class="step-desc">El primer contacto debe transmitir tranquilidad, respeto y disposición.</p>
+            <ul>
+              <li>Presentarse e informar su función como mediador.</li>
+              <li>Explicar que el acompañamiento es <strong>voluntario</strong> y no busca regañar ni juzgar.</li>
+              <li>Preguntar cómo se siente e identificar dolor, miedo o necesidad inmediata.</li>
+              <li>Escuchar primero al joven y luego acercarse a su familia (si es autorizado).</li>
+            </ul>
+            <div class="script-box">
+              <span>Frase sugerida:</span>
+              <p>«Hola, soy __________, mediador hospitalario. Estoy aquí para acompañarte, escucharte y ayudarte. No estoy aquí para regañarte ni juzgarte».</p>
+            </div>
+          </div>
+
+          <!-- PASO 2 -->
+          <div class="swiper-slide step-card">
+            <div class="step-number">PASO 2 DE 6</div>
+            <h3>Escuchar y Transmitir Calma</h3>
+            <p class="step-desc">La escucha activa permite comprender necesidades reales sin revictimizar.</p>
+            <ul>
+              <li>Permitir que cuente lo sucedido sin interrumpirlo.</li>
+              <li>No presionar para obtener información sobre los hechos.</li>
+              <li>Identificar qué necesita en ese momento y a quién desea contactar.</li>
+            </ul>
+            <div class="compare-questions">
+              <div class="q-bad">
+                <strong>Evitar:</strong> «¿Qué hiciste para que te pasara eso?»
+              </div>
+              <div class="q-good">
+                <strong>Usar:</strong> «¿Qué necesitas ahora?» / «¿A quién quieres que llamemos?»
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 3 -->
+          <div class="swiper-slide step-card">
+            <div class="step-number">PASO 3 DE 6</div>
+            <h3>Prevenir Venganza y Retaliaciones</h3>
+            <p class="step-desc">Objetivo central: evitar que un hecho violento desencadene nuevas agresiones.</p>
+            <ul>
+              <li>Validar sentimientos de rabia, frustración o miedo sin justificar violencia.</li>
+              <li>Reflexionar sobre el riesgo para su vida, libertad y tranquilidad familiar.</li>
+              <li>Promover compromisos voluntarios de no agresión e involucrar a personas de confianza.</li>
+            </ul>
+            <div class="script-box">
+              <span>Frase sugerida:</span>
+              <p>«Se comprende que puedas sentir rabia por lo que pasó. Sin embargo, buscar venganza puede poner en riesgo tu vida o tu libertad. Existen otras alternativas para enfrentar esta situación».</p>
+            </div>
+            <div class="alert-danger">
+              <strong>¡Importante!</strong> Nunca promover acercamientos entre partes enfrentadas si existen amenazas o riesgos de agresión.
+            </div>
+          </div>
+
+          <!-- PASO 4 -->
+          <div class="swiper-slide step-card">
+            <div class="step-number">PASO 4 DE 6</div>
+            <h3>Construir un Plan de Seguridad</h3>
+            <p class="step-desc">Antes del alta médica, identificar riesgos y necesidades de protección.</p>
+            <div class="questions-box">
+              <strong>Preguntas clave antes de salir:</strong>
+              <ul>
+                <li>¿Dónde va a dormir cuando salga del hospital?</li>
+                <li>¿Quién lo va a acompañar?</li>
+                <li>¿Qué lugares debe evitar temporalmente?</li>
+                <li>¿Ha recibido amenazas o existe riesgo de nueva confrontación?</li>
+              </ul>
+            </div>
+            <p class="action-note"><strong>Acción obligatoria:</strong> Comunicar oportunamente las alertas a <strong>Trabajo Social</strong> del hospital y articular protección.</p>
+          </div>
+
+          <!-- PASO 5 -->
+          <div class="swiper-slide step-card">
+            <div class="step-number">PASO 5 DE 6</div>
+            <h3>Conectar con Redes y Oportunidades</h3>
+            <p class="step-desc">Facilitar remisiones según las necesidades identificadas:</p>
+            <div class="network-grid">
+              <div class="net-item"><strong>Hospital:</strong> Psicología y Trabajo Social.</div>
+              <div class="net-item"><strong>Educación:</strong> Instituciones educativas y SENA.</div>
+              <div class="net-item"><strong>Empleo:</strong> Programas de inclusión laboral.</div>
+              <div class="net-item"><strong>Comunidad:</strong> Fundaciones, iglesias y Casas de Paz.</div>
+              <div class="net-item"><strong>Salud y Protección:</strong> EPS e ICBF (menores de 18 años).</div>
+            </div>
+          </div>
+
+          <!-- PASO 6 -->
+          <div class="swiper-slide step-card">
+            <div class="step-number">PASO 6 DE 6</div>
+            <h3>Realizar Seguimiento</h3>
+            <p class="step-desc">Verificar la situación y avances después de la atención hospitalaria.</p>
+            <div class="timeline-badges">
+              <span>Día 3</span>
+              <span>Semana 1</span>
+              <span>Mes 1</span>
+            </div>
+            <ul>
+              <li>¿Cómo has estado? ¿Te encuentras tranquilo y seguro?</li>
+              <li>¿Has podido retomar tus estudios o recibido acompañamiento?</li>
+              <li>¿Has tenido nuevas amenazas o situaciones de riesgo?</li>
+            </ul>
+            <p class="action-note">Registrar todas las gestiones en el instrumento oficial manteniendo estricta confidencialidad.</p>
+          </div>
+
+        </div>
+        <!-- Controles Swiper -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-nav-buttons">
+          <button type="button" class="btn-nav prev-step"><i class="ph ph-arrow-left"></i> Anterior</button>
+          <button type="button" class="btn-nav next-step">Siguiente <i class="ph ph-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- FRASES PARA GENERAR CONFIANZA -->
+      <div class="card mt-20">
+        <h3><i class="ph-fill ph-chats-circle"></i> Frases Rápidas de Confianza</h3>
+        <p class="small-text">Toca una frase para copiarla o tenerla presente en el diálogo:</p>
+        <div class="phrases-list">
+          <button type="button" class="phrase-btn" onclick="copyPhrase(this)">«Estoy aquí para ayudarte, no para juzgarte».</button>
+          <button type="button" class="phrase-btn" onclick="copyPhrase(this)">«Tu vida vale mucho».</button>
+          <button type="button" class="phrase-btn" onclick="copyPhrase(this)">«Tienes derecho a estar tranquilo».</button>
+          <button type="button" class="phrase-btn" onclick="copyPhrase(this)">«¿Qué quieres para tu futuro?».</button>
+          <button type="button" class="phrase-btn" onclick="copyPhrase(this)">«No estás solo, vamos a buscar ayuda juntos».</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: LO QUE SÍ Y LO QUE NO DEBE HACER -->
+    <section id="sec-reglas" class="tab-content">
+      <div class="section-header">
+        <h2>Límites de Actuación</h2>
+        <p>Guía clara para proteger la integridad del joven y del mediador.</p>
+      </div>
+
+      <div class="rules-switch">
+        <button type="button" class="rule-tab active-do" onclick="filterRules('do')">Lo que SÍ debe hacer</button>
+        <button type="button" class="rule-tab" onclick="filterRules('dont')">Lo que NO debe hacer</button>
+      </div>
+
+      <div id="rules-do" class="rules-panel active">
+        <div class="rule-card do-item"><i class="ph-fill ph-check-circle"></i> Escuchar con respeto y sin juzgar.</div>
+        <div class="rule-card do-item"><i class="ph-fill ph-check-circle"></i> Brindar acompañamiento humano.</div>
+        <div class="rule-card do-item"><i class="ph-fill ph-check-circle"></i> Orientar al joven y a su familia.</div>
+        <div class="rule-card do-item"><i class="ph-fill ph-check-circle"></i> Promover alternativas pacíficas frente a los conflictos.</div>
+        <div class="rule-card do-item"><i class="ph-fill ph-check-circle"></i> Proteger la confidencialidad de la información.</div>
+        <div class="rule-card do-item"><i class="ph-fill ph-check-circle"></i> Informar oportunamente al equipo del hospital cuando se identifiquen situaciones de riesgo.</div>
+        <div class="rule-card do-item"><i class="ph-fill ph-check-circle"></i> Facilitar la conexión con las rutas institucionales y redes de apoyo.</div>
+        <div class="rule-card do-item"><i class="ph-fill ph-check-circle"></i> Registrar las intervenciones y realizar seguimiento.</div>
+      </div>
+
+      <div id="rules-dont" class="rules-panel">
+        <div class="rule-card dont-item"><i class="ph-fill ph-x-circle"></i> No entregar dinero ni ofrecer ayudas económicas personales.</div>
+        <div class="rule-card dont-item"><i class="ph-fill ph-x-circle"></i> No prestar su celular para coordinar peleas, amenazas o confrontaciones.</div>
+        <div class="rule-card dont-item"><i class="ph-fill ph-x-circle"></i> No retirar ni sacar al joven del hospital sin autorización médica.</div>
+        <div class="rule-card dont-item"><i class="ph-fill ph-x-circle"></i> No tomar fotografías ni publicar casos, imágenes o información de los jóvenes en redes sociales.</div>
+        <div class="rule-card dont-item"><i class="ph-fill ph-x-circle"></i> No enfrentarse con otras familias, amenazar o participar en discusiones.</div>
+        <div class="rule-card dont-item"><i class="ph-fill ph-x-circle"></i> No divulgar información confidencial.</div>
+        <div class="rule-card dont-item"><i class="ph-fill ph-x-circle"></i> No prometer que todo estará bien sin adelantar acciones concretas de orientación, acompañamiento y articulación.</div>
+        <div class="rule-card dont-item"><i class="ph-fill ph-x-circle"></i> No realizar funciones médicas, psicológicas, policiales o judiciales que no le corresponden.</div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: LISTA DE CHEQUEO RÁPIDO EN CADA CASO -->
+    <section id="sec-checklist" class="tab-content">
+      <div class="section-header">
+        <h2>Lista de Chequeo Rápido</h2>
+        <p>Instrumento digital para organizar la información de cada intervención y generar el resumen de reporte.</p>
+      </div>
+
+      <form id="caseForm" class="card checklist-form">
+        <h4>1. Identificación del Joven</h4>
+        <div class="form-group">
+          <label>Nombre del joven:</label>
+          <input type="text" id="f_nombre" placeholder="Nombre completo o iniciales">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Edad:</label>
+            <input type="number" id="f_edad" placeholder="Ej. 17">
+          </div>
+          <div class="form-group">
+            <label>Fecha atención:</label>
+            <input type="date" id="f_fecha">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Barrio o lugar de residencia:</label>
+          <input type="text" id="f_barrio" placeholder="Barrio / Comuna">
+        </div>
+        <div class="form-group">
+          <label>Hospital:</label>
+          <input type="text" id="f_hospital" placeholder="Nombre de la institución">
+        </div>
+
+        <h4>2. Información del Acompañamiento</h4>
+        <div class="form-group">
+          <label>¿Quién acompaña al joven?</label>
+          <input type="text" id="f_acompanante" placeholder="Madre, padre, familiar, solo...">
+        </div>
+        <div class="form-group">
+          <label>¿Qué situación ocurrió?</label>
+          <textarea id="f_situacion" rows="2" placeholder="Breve descripción objetiva"></textarea>
+        </div>
+
+        <div class="toggle-group">
+          <span>¿Existe riesgo de venganza o retaliación?</span>
+          <select id="f_riesgo_venganza">
+            <option value="No">No</option>
+            <option value="Sí">Sí (Alerta)</option>
+          </select>
+        </div>
+        <div class="toggle-group">
+          <span>¿Se identificaron amenazas?</span>
+          <select id="f_amenazas">
+            <option value="No">No</option>
+            <option value="Sí">Sí (Alerta)</option>
+          </select>
+        </div>
+        <div class="toggle-group">
+          <span>¿Se estableció contacto con la familia?</span>
+          <select id="f_contacto_familia">
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+        <h4>3. Acciones Realizadas</h4>
+        <label class="checkbox-row"><input type="checkbox" id="c_escucha"> Se brindó acompañamiento y escucha</label>
+        <label class="checkbox-row"><input type="checkbox" id="c_riesgos"> Se identificaron riesgos</label>
+        <label class="checkbox-row"><input type="checkbox" id="c_plan"> Se elaboró un plan de seguridad</label>
+        <label class="checkbox-row"><input type="checkbox" id="c_tsocial"> Se informó a Trabajo Social del hospital</label>
+        <label class="checkbox-row"><input type="checkbox" id="c_remision"> Se realizó remisión o articulación institucional</label>
+
+        <div class="form-group mt-10">
+          <label>Remisión realizada a:</label>
+          <input type="text" id="f_remision_a" placeholder="Psicología, SENA, ICBF, Casas de Paz...">
+        </div>
+
+        <h4>4. Seguimiento y Responsable</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Próximo contacto:</label>
+            <input type="date" id="f_prox_fecha">
+          </div>
+          <div class="form-group">
+            <label>Seguimiento realizado:</label>
+            <input type="date" id="f_seg_fecha">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Resultado o avance del acompañamiento:</label>
+          <textarea id="f_resultado" rows="2" placeholder="Avances observados"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Observaciones:</label>
+          <textarea id="f_observaciones" rows="2" placeholder="Notas adicionales"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Nombre del mediador responsable:</label>
+          <input type="text" id="f_mediador" placeholder="Tu nombre completo">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-primary" onclick="generarReporte()">
+            <i class="ph ph-copy"></i> Copiar Registro para Reporte
+          </button>
+          <button type="reset" class="btn-secondary">Limpiar Formulario</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+  <div id="toast" class="toast">Copiado al portapapeles</div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR (TIPO APP) -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" onclick="switchTab('sec-inicio', this)">
+      <i class="ph-fill ph-book-open-text"></i>
+      <span>Perfil</span>
+    </button>
+    <button type="button" class="nav-item" onclick="switchTab('sec-ruta', this)">
+      <i class="ph-fill ph-path"></i>
+      <span>6 Pasos</span>
+    </button>
+    <button type="button" class="nav-item" onclick="switchTab('sec-reglas', this)">
+      <i class="ph-fill ph-scales"></i>
+      <span>Sí / No</span>
+    </button>
+    <button type="button" class="nav-item" onclick="switchTab('sec-checklist', this)">
+      <i class="ph-fill ph-check-square-offset"></i>
+      <span>Chequeo</span>
+    </button>
+  </nav>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // Inicializar Carrusel de los 6 Pasos
+    const swiper = new Swiper('.pasosSwiper', {
+      slidesPerView: 1,
+      spaceBetween: 16,
+      autoHeight: true,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.next-step',
+        prevEl: '.prev-step',
+      },
+    });
+
+    // Cambio de pestañas inferiores
+    function switchTab(sectionId, btnElement) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(sectionId).classList.add('active');
+      btnElement.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Filtro Sí / No
+    function filterRules(type) {
+      const tabs = document.querySelectorAll('.rule-tab');
+      tabs.forEach(t => t.classList.remove('active-do', 'active-dont'));
+
+      document.getElementById('rules-do').classList.remove('active');
+      document.getElementById('rules-dont').classList.remove('active');
+
+      if (type === 'do') {
+        tabs[0].classList.add('active-do');
+        document.getElementById('rules-do').classList.add('active');
+      } else {
+        tabs[1].classList.add('active-dont');
+        document.getElementById('rules-dont').classList.add('active');
+      }
+    }
+
+    // Copiar frases de confianza
+    function copyPhrase(btn) {
+      const text = btn.innerText;
+      navigator.clipboard.writeText(text);
+      showToast('Frase copiada al portapapeles');
+    }
+
+    // Generar reporte estructurado desde la Lista de Chequeo
+    function generarReporte() {
+      const check = (id) => document.getElementById(id).checked ? 'Sí' : 'No';
+      const val = (id) => document.getElementById(id).value.trim() || 'No registrado';
+
+      const reporte = `*REGISTRO DE ATENCIÓN - MEDIADOR HOSPITALARIO*
+*Asociación Impacto Integral | Convenio 4161.010.26.1.2323.2026*
+
+*1. IDENTIFICACIÓN*
+• Joven: ${val('f_nombre')}
+• Edad: ${val('f_edad')}
+• Barrio: ${val('f_barrio')}
+• Hospital: ${val('f_hospital')}
+• Fecha: ${val('f_fecha')}
+
+*2. ACOMPAÑAMIENTO*
+• Acompañante: ${val('f_acompanante')}
+• Situación: ${val('f_situacion')}
+• Riesgo de retaliación: ${val('f_riesgo_venganza')}
+• Amenazas identificadas: ${val('f_amenazas')}
+• Contacto con familia: ${val('f_contacto_familia')}
+
+*3. ACCIONES REALIZADAS*
+• Acompañamiento y escucha: ${check('c_escucha')}
+• Identificación de riesgos: ${check('c_riesgos')}
+• Plan de seguridad: ${check('c_plan')}
+• Informe a Trabajo Social: ${check('c_tsocial')}
+• Remisión institucional: ${check('c_remision')} (${val('f_remision_a')})
+
+*4. SEGUIMIENTO*
+• Próximo contacto: ${val('f_prox_fecha')}
+• Seguimiento realizado: ${val('f_seg_fecha')}
+• Resultado/Avance: ${val('f_resultado')}
+• Observaciones: ${val('f_observaciones')}
+• Mediador responsable: ${val('f_mediador')}`;
+
+      navigator.clipboard.writeText(reporte);
+      showToast('Registro copiado. Listo para pegar en tu informe.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  </script>
+</body>
+</html>
